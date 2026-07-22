@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Story Analysis</title>
+        <meta charset="utf-8">
+        <style>
+            /* Body tag style */
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+            }
+            /* Form tag style */
+            form {
+                text-align: center;
+            }
+            /* H1, Form, Button tag style */
+            h1, form, button {
+                color :#1e242f;
+            }
+            /* Button class style */
+            .button {
+                width: 440px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                margin-bottom: 10px;
+                border-radius: 10px;
+                padding: 15px 20px;
+                box-shadow: #2d2d2d;
+                background-color: #cecece;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                transition: all 0.3s ease;  
+                display: flex;
+                align-items: center; 
+                text-align: left;
+                cursor: pointer;
+            }
+            /* Button class hover style */
+            .button:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                border-color: #3182ce;
+                transform: translateY(-2px);
+            }
+            /* Selection class style */
+            .selection {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 0 20px;
+            }
+            /* Result box class style */
+            .result-box {
+                background-color: #cecece;
+                padding: 30px 20px;
+                min-height: 250px;
+                width: 980px;
+                border-radius: 10px;
+                box-shadow: #2d2d2d;
+                border-color: #000000;
+                color: #1e242f;
+                text-align: center;
+                font-weight: bold;
+                box-sizing: border-box;
+                margin-left: 80px;
+            }
+            /* Container class style */
+            .cointainer {
+                margin-top: 15px;
+                margin-bottom: 25px;
+            }
+            /* Paragraph tag Style */
+            p {
+                font-weight: bolder;
+            }
+            /* Textarea style */
+            textarea {
+                background-color: #cecece;
+                height: 50px;
+                width: 980px;
+                border-radius: 5px;
+                box-shadow: #2d2d2d;
+                padding: 15px;
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 20px;
+                font-weight: 600;
+                border: 2px solid transparent;
+                outline: none;
+                box-sizing: border-box;
+                margin-left: 80px;
+                resize: none;
+                border: 2px solid transparent;
+                outline: none;
+            }
+            /* Input Checkbox style */
+            input[type="checkbox"] {
+            transform: scale(2);
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: #cecece;
+            accent-color: #3f4ae2f9;
+            flex-shrink: 0;
+            }
+            /* Button Checkbox hover style */
+            .button:has(input[type="checkbox"]:hover) {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            /* Checkbox container class hover style */
+            .checkbox-container:hover {
+                background-color: #3f4ae2f9;
+                color:#ffffff;
+            }
+            /* Button Checkbox checked style */
+            .button:has(input[type="checkbox"]:checked) {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            /* Button hover style */
+            .button:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            /* Input Checkbox before style */
+            input[type="checkbox"]::before {
+                color: #cecece;
+            }
+            /* Detail class style */
+            .detail {
+                background-color: #cecece;
+                height: auto;
+                width: 975px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                border-radius: 10px;
+                margin-left: 80px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                text-align: center;
+                font-weight: bold;
+            }
+            /* Submit button style */
+            .submit-btn {
+                width: 100%;
+                max-width: 980px;
+                height: 55px;
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                border: none;
+                border-radius: 10px;
+                margin-top: 25px;
+                margin-bottom: 20px;
+                margin-left: 80px;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease; 
+            }
+
+            /* Submit button hover style */
+            .submit-btn:hover {
+                background-color: #3f4ae2f9;
+                box-shadow: 0 6px 15px rgba(49, 94, 206, 0.3);
+            }
+            /* Label hover style */
+            label:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                cursor: pointer;
+            }
+            /* Back Button Style*/
+            .back-btn {
+                margin-top: 20px;
+                margin-left: 20px;
+                padding: 10px 20px;
+                background-color: #cecece;
+                color: #1e242f;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 5px;
+                transition: background-color 0.3s ease;
+                align-items: left;
+            }
+            /* Back Button Hover Style*/
+            .back-btn:hover {
+                background-color: #3f4ae2f9; 
+                color: white;
+                box-shadow: 0 6px 12px rgba(63, 74, 226, 0.3);
+                transform: translateY(-2px);
+            }
+            /* H1  style*/
+            h1 {
+                font-size: 32px; 
+                font-weight: 800;
+                color: #1e242f; 
+                margin: 0;
+                text-align: center;
+            }
+            /* Headline  style*/
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="headline">
+             <h1>
+                Story Analysis
+            </h1>
+        </div>
+            <div class="detail">
+            <p>This Story Analysis might calculate their last 3 to 5 days Interests and Mindset.</p>
+           </div>
+        <form action="/storyanalysis" method="POST">
+            <div class="container">
+            <h2>Which of these categories did they post ? <br>(You can choose multiple)</h2>
+            <p>Look at their stories from the last 3 to 5 days.</p>
+            </div>
+            <div class="selection">
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="1">
+                        <span>1. Own Photo eg,. Single, Face covered</span>
+                    </label>
+                </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="2">
+                        <span>2. Photo with Friends</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="3">
+                        <span>3. Photo with Family or Siblings</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="4">
+                        <span>4. Celebrities or Actors or Sportsmen</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="5">
+                        <span>5. Natural or Flowers or Scenery</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="6">
+                        <span>6. Past Good Memories or Throwback</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="7">
+                        <span>7. Future Events eg,. Countdowns or Waiting early</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="8">
+                        <span>8. Political Content or Social Awareness</span>
+                    </label>
+            </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="9">
+                        <span>9. Friend's Birthday Wishes</span>
+                    </label>
+                </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="story_choics[]" value="10">
+                        <span>10. Branding eg,. Their own shop  Friend's business</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sub">
+		        <p>Out of the numbers you just entered, which one appeared the MOST listed times ?</p>
+                <p>Enter that single option number :</p>
+                <textarea placeholder="example : 6" name="story_count"></textarea> 
+                <button type="submit" class="submit-btn">Analyze Mindset </button>
+            </div>
+        </form>
+
+        {{if .Highest_Fact}}
+            <div class="result-box">
+       
+                <h3>Current Mindset (Highest Focus)</h3>
+                    <p>
+                        {{.Highest_Fact}}
+                    </p>
+
+                <hr style="border: 0; height: 1px; background: #a0aec0; margin: 20px 0;">
+
+        
+                <h3>This Week's General Mindset</h3>
+                    <p>
+                        {{.Weekly_Fact}}
+                    </p>
+            </div>
+        {{end}}
+        <a href="/mainmenu" class="back-btn">⬅ Back to Main Menu</a>
+    </body>
+</html>

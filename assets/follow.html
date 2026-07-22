@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Following Analysis</title>
+        <meta charset="utf-8">
+        <style>
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+                box-sizing: border-box;
+            }
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+            h1 {
+                font-size: 32px;
+                font-weight: 800;
+                color: #1e242f;
+                margin: 0;
+            }
+            form {
+                text-align: center;
+                width: 100%;
+                max-width: 900px;
+                margin: 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .container {
+                max-width: 900px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            .qa-block {
+                background-color: #cecece;
+                width: 100%;
+                max-width: 600px;
+                padding: 30px 40px;
+                border-radius: 12px;
+                margin-bottom: 25px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                text-align: left;
+                box-sizing: border-box;
+            }
+            .qa-block h3 {
+                margin-top: 0;
+                margin-bottom: 20px;
+                color: #1e242f;
+                font-size: 20px;
+            }
+            .radio-group {
+                display: flex;
+                justify-content: flex-start;
+                gap: 40px;
+                margin-bottom: 15px;
+                flex-wrap: wrap;
+            }
+            .radio-label {
+                display: flex;
+                align-items: center;
+                font-weight: bold;
+                font-size: 18px;
+                cursor: pointer;
+                user-select: none;
+            }
+            .radio-label input {
+                transform: scale(1.7);
+                margin-right: 12px;
+                accent-color: #3f4ae2f9;
+                cursor: pointer;
+            }
+            .input-panel {
+                display: none;
+                margin-top: 15px;
+                width: 100%;
+            }
+            .yes-radio:checked ~ .input-panel {
+                display: block;
+            }
+
+            textarea {
+                background-color: #ffffff;
+                height: 60px;
+                width: 100%;
+                border-radius: 8px;
+                padding: 12px;
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 18px;
+                font-weight: 600;
+                border: 2px solid transparent;
+                outline: none;
+                box-sizing: border-box;
+                resize: none;
+            }
+            .submit-btn {
+                width: 100%;
+                max-width: 600px;
+                height: 55px;
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bold;
+                border: none;
+                border-radius: 10px;
+                margin-top: 10px;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease;
+            }
+            .submit-btn:hover {
+                background-color: #3f4ae2f9;
+                transform: translateY(-2px);
+            }
+            .back-btn {
+                display: inline-block;
+                margin: 30px auto 10px auto;
+                padding: 12px 25px;
+                background-color: #cecece;
+                color: #1e242f;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease;
+                text-align: center;
+            }
+            .back-btn:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                transform: translateY(-2px);
+            }
+            .result-box {
+                background-color: #cecece; 
+                padding: 30px 20px; 
+                width: 100%;
+                max-width: 560px; 
+                margin: 30px auto; 
+                border-radius: 10px; 
+                text-align: center; 
+                font-weight: bold; 
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="headline">
+            <h1>Following Analysis</h1>
+        </div>
+
+        <form action="/followinganalysis" method="POST">
+            <div class="container">
+                <!--Total Following section-->
+                <div class="qa-block" style="margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 12px;">📊 Total Following Count</h3>
+                    <p style="margin: 0 0 15px 0; font-size: 16px; font-weight: 500; color: #4a5568;">
+                        Enter the total number of accounts this profile is currently following:
+                    </p>
+                    <input type="number" name="total_following" placeholder="Example: 450" min="0" required
+                           style="background-color: #ffffff; height: 50px; width: 100%; max-width: 300px; border-radius: 8px; padding: 12px; font-family: 'Segoe UI', sans-serif; font-size: 18px; font-weight: 600; border: 2px solid transparent; outline: none; box-sizing: border-box; transition: border-color 0.3s ease;">
+                </div>
+                <!--Film director Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow film director pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="director_yes" class="yes-radio" name="follow_director" value="yes">
+                        <label for="director_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="director_no" name="follow_director" value="no">
+                        <label for="director_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 12" name="director_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Actor and Actress Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Actor and Actress pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="actor_yes" class="yes-radio" name="follow_actor" value="yes">
+                        <label for="actor_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="actor_no" name="follow_actor" value="no">
+                        <label for="actor_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="actor_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Music Dirctors Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Music Director pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="musicdirector_yes" class="yes-radio" name="follow_musicdirector" value="yes">
+                        <label for="musicdirector_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="musicdirector_no" name="follow_musicdirector" value="no">
+                        <label for="musicdirector_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="musicdirector_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--News Channels Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow News Channels pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="newschannel_yes" class="yes-radio" name="follow_newschannel" value="yes">
+                        <label for="newschannel_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="newschannel_no" name="follow_newschannel" value="no">
+                        <label for="newschannel_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="newschannel_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Technology Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Technology pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="tech_yes" class="yes-radio" name="follow_tech" value="yes">
+                        <label for="tech_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="tech_no" name="follow_tech" value="no">
+                        <label for="tech_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="tech_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Drawing or Sketching Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Drawing Artist pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="draw_yes" class="yes-radio" name="follow_draw" value="yes">
+                        <label for="draw_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="tech_no" name="follow_draw" value="no">
+                        <label for="draw_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="draw_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Music Instrumental Analysis secction-->
+                <div class="qa-block">
+                    <h3>Do they follow Music Instrumental Artist pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="musicinstru_yes" class="yes-radio" name="follow_musicinstru" value="yes">
+                        <label for="musicinstru_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="musicinstru_no" name="follow_musicinstru" value="no">
+                        <label for="musicinstru_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="musicinstru_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Athletes or Sportsman Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Athletes or Sportsman pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="sportsman_yes" class="yes-radio" name="follow_sportsman" value="yes">
+                        <label for="sportsman_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="sportsman_no" name="follow_sportsman" value="no">
+                        <label for="sportsman_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="sportsman_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Political Parties Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Political Parties pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="politicalparty_yes" class="yes-radio" name="follow_politicalparty" value="yes">
+                        <label for="politicalparty_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="politicalparty_no" name="follow_politicalparty" value="no">
+                        <label for="politicalparty_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="politicalparty_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Political influencer Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Political influencers pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="politicalinfluencer_yes" class="yes-radio" name="follow_politicalinfluencer" value="yes">
+                        <label for="politicalinfluencer_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="politicalinfluencer_no" name="follow_politicalinfluencer" value="no">
+                        <label for="politicalinfluencer_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="politicalinfluencer_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Poet and Quotes Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Poets or Quotes pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="poet_yes" class="yes-radio" name="follow_poet" value="yes">
+                        <label for="poet_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="poet_no" name="follow_poet" value="no">
+                        <label for="poet_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="poet_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Edits and Animation Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Edits or Animaion pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="edit_yes" class="yes-radio" name="follow_edit" value="yes">
+                        <label for="edit_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="edit_no" name="follow_edit" value="no">
+                        <label for="edit_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="edit_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Meme Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Memes pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="meme_yes" class="yes-radio" name="follow_meme" value="yes">
+                        <label for="meme_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="meme_no" name="follow_meme" value="no">
+                        <label for="meme_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="meme_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Religion Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Religion pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="religion_yes" class="yes-radio" name="follow_religion" value="yes">
+                        <label for="religion_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="religion_no" name="follow_religion" value="no">
+                        <label for="religion_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="religion_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Beauty and Lifestyle Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Beauty and Lifestyle pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="beauty_yes" class="yes-radio" name="follow_beauty" value="yes">
+                        <label for="beauty_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="beauty_no" name="follow_beauty" value="no">
+                        <label for="beauty_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="beauty_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Other Countries or Languages Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Other Countries or Languages pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="lang_yes" class="yes-radio" name="follow_lang" value="yes">
+                        <label for="lang_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="lang_no" name="follow_lang" value="no">
+                        <label for="lang_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="lang_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--History and Archeolgy Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow History and Archeolgy pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="history_yes" class="yes-radio" name="follow_history" value="yes">
+                        <label for="history_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="history_no" name="follow_history" value="no">
+                        <label for="history_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="history_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Geography or Earth Science Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Geography or Earth  pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="earth_yes" class="yes-radio" name="follow_earth" value="yes">
+                        <label for="earth_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="earth_no" name="follow_earth" value="no">
+                        <label for="earth_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="earth_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Finance and Invesment Analysis Section-->
+                <div class="qa-block">
+                    <h3>Do they follow Finance and Invesment pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="finance_yes" class="yes-radio" name="follow_finance" value="yes">
+                        <label for="finance_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="finance_no" name="follow_finance" value="no">
+                        <label for="finance_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="finance_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Socio political Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Socio political Example Human Rights, Femanism pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="socio_yes" class="yes-radio" name="follow_socio" value="yes">
+                        <label for="socio_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="soico_no" name="follow_socio" value="no">
+                        <label for="socio_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="socio_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--photography Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Photography pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="photo_yes" class="yes-radio" name="follow_photo" value="yes">
+                        <label for="photo_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="photo_no" name="follow_photo" value="no">
+                        <label for="photo_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="photo_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Commercial Brands Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Brands pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="brand_yes" class="yes-radio" name="follow_brand" value="yes">
+                        <label for="brand_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="brand_no" name="follow_brand" value="no">
+                        <label for="brand_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="brand_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Fitness and Gym Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Fitness or Gym pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="gym_yes" class="yes-radio" name="follow_gym" value="yes">
+                        <label for="gym_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="gym_no" name="follow_gym" value="no">
+                        <label for="gym_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="gym_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Gaming and E-sports Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Game or E-Sports pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="game_yes" class="yes-radio" name="follow_game" value="yes">
+                        <label for="game_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="game_no" name="follow_game" value="no">
+                        <label for="game_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="game_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Culinary or Foodie-->
+                <div class="qa-block">
+                    <h3>Do they follow Food Related pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="food_yes" class="yes-radio" name="follow_food" value="yes">
+                        <label for="food_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="food_no" name="follow_food" value="no">
+                        <label for="food_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="food_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Race bike and Car-->
+                <div class="qa-block">
+                    <h3>Do they follow Race Bike or Car pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="car_yes" class="yes-radio" name="follow_car" value="yes">
+                        <label for="car_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="car_no" name="follow_car" value="no">
+                        <label for="car_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="car_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Scientific or Experiments Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Scientific or Experiments pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="science_yes" class="yes-radio" name="follow_science" value="yes">
+                        <label for="science_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="science_no" name="follow_science" value="no">
+                        <label for="science_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="science_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Channels & NGO Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow  NGO Channels Example Discovery, History, NGO pages ?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="ngo_yes" class="yes-radio" name="follow_ngo" value="yes">
+                        <label for="ngo_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="ngo_no" name="follow_ngo" value="no">
+                        <label for="ngo_no" class="radio-label">No</label>
+
+                        <div class="input-panel">
+                            <p style="margin: 10px 0; font-size: 20px;">Enter the count of such pages followed</p>
+                            <textarea placeholder="Example: 7" name="ngo_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Educational and Teaching Analysis sectiion-->
+                <div class="qa-block">
+                    <h3>Do they follow Educational/Teaching pages?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="edu_yes" class="yes-radio" name="follow_edu" value="yes">
+                        <label for="edu_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="edu_no" name="follow_edu" value="no">
+                        <label for="edu_no" class="radio-label">No</label>
+                
+                        <div class="input-panel" style="padding-left: 15px;">
+                            <p style="font-size: 18px; margin-bottom: 10px;">Select Field of Study:</p>
+                            <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 15px;">
+                                <label><input type="radio" name="edu_type" value="1"> 1. Music Teaching</label>
+                                <label><input type="radio" name="edu_type" value="2"> 2. Coding Teaching</label>
+                                <label><input type="radio" name="edu_type" value="3"> 3. Exam Preparing</label>
+                            </div>
+                            
+                            <p style="margin: 10px 0; font-size: 18px;">How many of these pages do they follow?</p>
+                            <textarea placeholder="Example: 5" name="edu_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--Video Bloggers (Vlogs) Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow Video Bloggers (Vlogs)?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="vlog_yes" class="yes-radio" name="follow_vlog" value="yes">
+                        <label for="vlog_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="vlog_no" name="follow_vlog" value="no">
+                        <label for="vlog_no" class="radio-label">No</label>
+                
+                        <div class="input-panel" style="padding-left: 15px;">
+                            <p style="font-size: 18px; margin-bottom: 10px;">Select Vlog Style:</p>
+                            <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 15px;">
+                                <label><input type="radio" name="vlog_type" value="1"> 1. World Tour</label>
+                                <label><input type="radio" name="vlog_type" value="2"> 2. Solo Vlogger</label>
+                                <label><input type="radio" name="vlog_type" value="3"> 3. With Friends</label>
+                            </div>
+                            
+                            <p style="margin: 10px 0; font-size: 18px;">How many channels under this Vlog style do they follow?</p>
+                            <textarea placeholder="Example: 3" name="vlog_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--Music Genres Analysis section-->
+                <div class="qa-block">
+                    <h3>Do they follow specific Genres of Music?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="music_yes" class="yes-radio" name="follow_music" value="yes">
+                        <label for="music_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="music_no" name="follow_music" value="no">
+                        <label for="music_no" class="radio-label">No</label>
+                
+                        <div class="input-panel" style="padding-left: 15px;">
+                            <p style="font-size: 18px; margin-bottom: 10px;">Select Music Genre:</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; margin-bottom: 15px;">
+                                <label><input type="radio" name="music_type" value="1"> 1. Gen-Z</label>
+                                <label><input type="radio" name="music_type" value="2"> 2. Symphony</label>
+                                <label><input type="radio" name="music_type" value="3"> 3. K-Pop</label>
+                                <label><input type="radio" name="music_type" value="4"> 4. Music Directors Fan Page</label>
+                                <label><input type="radio" name="music_type" value="5"> 5. 90s Music</label>
+                                <label><input type="radio" name="music_type" value="6"> 6. Global Bands</label>
+                                <label><input type="radio" name="music_type" value="7"> 7. Indie</label>
+                                <label><input type="radio" name="music_type" value="8"> 8. Phonk</label>
+                            </div>
+                            
+                            <p style="margin: 10px 0; font-size: 18px;">How many pages in this music genre do they follow?</p>
+                            <textarea placeholder="Example: 12" name="music_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Creative Craft and Hard Skills-->
+                <div class="qa-block">
+                    <h3>Do they follow Creative Crafts or Hard Skills pages?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="crafts_yes" class="yes-radio" name="follow_crafts" value="yes">
+                        <label for="crafts_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="crafts_no" name="follow_crafts" value="no">
+                        <label for="crafts_no" class="radio-label">No</label>
+                
+                        <div class="input-panel" style="padding-left: 15px;">
+                            <p style="font-size: 18px; margin-bottom: 10px;">Select Skill Vibe:</p>
+                            <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 15px;">
+                                <label><input type="radio" name="crafts_type" value="1"> 1. Woodworking, DIY & Pottery</label>
+                                <label><input type="radio" name="crafts_type" value="2"> 2. Digital Art, Anime Fan-Art & Illustrations</label>
+                                <label><input type="radio" name="crafts_type" value="3"> 3. Photography, Videography & Cinematic Editing</label>
+                            </div>
+                            
+                            <p style="margin: 10px 0; font-size: 18px;">How many of these pages do they follow?</p>
+                            <textarea placeholder="Example: 5" name="crafts_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--Ringtones and BGM Pages-->
+                <div class="qa-block">
+                    <h3>Do they follow Ringtones, BGM or Independent Beats pages?</h3>
+                    <div class="radio-group">
+                        <input type="radio" id="bgm_yes" class="yes-radio" name="follow_bgm" value="yes">
+                        <label for="bgm_yes" class="radio-label" style="margin-right: 20px;">Yes</label>
+                        
+                        <input type="radio" id="bgm_no" name="follow_bgm" value="no">
+                        <label for="bgm_no" class="radio-label">No</label>
+                
+                        <div class="input-panel" style="padding-left: 15px;">
+                            <p style="font-size: 18px; margin-bottom: 10px;">Select Music Vibe:</p>
+                            <div style="display: flex; flex-direction: column; gap: 10px; text-align: left; margin-bottom: 15px;">
+                                <label><input type="radio" name="bgm_type" value="1"> 1. Retro Cinema BGMs & Ringtones</label>
+                                <label><input type="radio" name="bgm_type" value="2"> 2. Lo-Fi & Slowed-Reverb Aesthetic Beats</label>
+                                <label><input type="radio" name="bgm_type" value="3"> 3. Independent Indie Artists & Underground Beats</label>
+                            </div>
+                            
+                            <p style="margin: 10px 0; font-size: 18px;">How many of these pages do they follow?</p>
+                            <textarea placeholder="Example: 12" name="bgm_details"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Analyze Following</button>
+        </form>
+        {{if .Director_Persona}}
+            <div class="result-box">
+                <h3>Film Director Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Director_Result}}</span></p>
+                <p>{{.Director_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Actor_Persona}}
+            <div class="result-box">
+                <h3>Actor & Actress Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Actor_Result}}</span></p>
+                <p >{{.Actor_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .MusicDir_Persona}}
+            <div class="result-box">
+                <h3>Music Director Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.MusicDir_Result}}</span></p>
+                <p>{{.MusicDir_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .News_Persona}}
+            <div class="result-box">
+                <h3>News Channels Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.News_Result}}</span></p>
+                <p>{{.News_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Tech_Persona}}
+            <div class="result-box">
+                <h3>Technology Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Tech_Result}}</span></p>
+                <p>{{.Tech_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Draw_Persona}}
+            <div class="result-box">
+                <h3>Drawing Artist Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Draw_Result}}</span></p>
+                <p>{{.Draw_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .MusicInstru_Persona}}
+            <div class="result-box">
+                <h3>Music Instrumental Artist Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.MusicInstru_Result}}</span></p>
+                <p>{{.MusicInstru_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Sportsman_Persona}}
+            <div class="result-box">
+                <h3>Athletes or Sportsman Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Sportsman_Result}}</span></p>
+                <p>{{.Sportsman_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .PoliticalParty_Persona}}
+            <div class="result-box">
+                <h3>Political Parties Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.PoliticalParty_Result}}</span></p>
+                <p>{{.PoliticalParty_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .PoliticalInfluencer_Persona}}
+            <div class="result-box">
+                <h3>Political Influencers Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.PoliticalInfluencer_Result}}</span></p>
+                <p>{{.PoliticalInfluencer_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Poet_Persona}}
+            <div class="result-box">
+                <h3>Poets or Quotes Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Poet_Result}}</span></p>
+                <p>{{.Poet_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Edit_Persona}}
+            <div class="result-box">
+                <h3>Edits or Animation Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Edit_Result}}</span></p>
+                <p>{{.Edit_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Meme_Persona}}
+            <div class="result-box">
+                <h3>Memes Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Meme_Result}}</span></p>
+                <p>{{.Meme_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Religion_Persona}}
+            <div class="result-box">
+                <h3>Religion Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Religion_Result}}</span></p>
+                <p>{{.Religion_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Beauty_Persona}}
+            <div class="result-box">
+                <h3>Beauty and Lifestyle Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Beauty_Result}}</span></p>
+                <p>{{.Beauty_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Lang_Persona}}
+            <div class="result-box">
+                <h3>Other Countries or Languages Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Lang_Result}}</span></p>
+                <p>{{.Lang_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .History_Persona}}
+            <div class="result-box">
+                <h3>History and Archeology Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.History_Result}}</span></p>
+                <p>{{.History_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Earth_Persona}}
+            <div class="result-box">
+                <h3>Geography or Earth Science Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Earth_Result}}</span></p>
+                <p>{{.Earth_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Finance_Persona}}
+            <div class="result-box">
+                <h3>Finance and Investment Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Finance_Result}}</span></p>
+                <p>{{.Finance_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Socio_Persona}}
+            <div class="result-box">
+                <h3>Socio-political Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Socio_Result}}</span></p>
+                <p>{{.Socio_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Photo_Persona}}
+            <div class="result-box">
+                <h3>Photography Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Photo_Result}}</span></p>
+                <p>{{.Photo_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Brand_Persona}}
+            <div class="result-box">
+                <h3 >Commercial Brands Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Brand_Result}}</span></p>
+                <p>{{.Brand_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Gym_Persona}}
+            <div class="result-box">
+                <h3>Fitness and Gym Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Gym_Result}}</span></p>
+                <p>{{.Gym_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Game_Persona}}
+            <div class="result-box">
+                <h3>Gaming and E-sports Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Game_Result}}</span></p>
+                <p>{{.Game_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Food_Persona}}
+            <div class="result-box">
+                <h3>Culinary or Foodie Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Food_Result}}</span></p>
+                <p>{{.Food_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Car_Persona}}
+            <div class="result-box">
+                <h3>Race Bike and Car Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Car_Result}}</span></p>
+                <p>{{.Car_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Science_Persona}}
+            <div class="result-box">
+                <h3>Scientific Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Science_Result}}</span></p>
+                <p>{{.Science_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Ngo_Persona}}
+            <div class="result-box">
+                <h3>NGO Channels Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Ngo_Result}}</span></p>
+                <p>{{.Ngo_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Edu_Persona}}
+            <div class="result-box">
+                <h3>Educational and Teaching Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Edu_Result}}</span></p>
+                <p>{{.Edu_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Vlog_Persona}}
+            <div class="result-box">
+                <h3>Video Bloggers Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Vlog_Result}}</span></p>
+                <p>{{.Vlog_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Music_Persona}}
+            <div class="result-box">
+                <h3>Music Genres Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Music_Result}}</span></p>
+                <p>{{.Music_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Crafts_Persona}}
+            <div class="result-box">
+                <h3>Creative Craft and Hard Skills Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Crafts_Result}}</span></p>
+                <p>{{.Crafts_Persona}}</p>
+            </div>
+        {{end}}
+
+        {{if .Bgm_Persona}}
+            <div class="result-box">
+                <h3>Ringtones and BGM Following Analysis</h3>
+                <p><strong>Status:</strong> <span>{{.Bgm_Result}}</span></p>
+                <p>{{.Bgm_Persona}}</p>
+            </div>
+        {{end}}
+        <a href="/mainmenu" class="back-btn">⬅ Back to Main Menu</a>
+    </body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Post Analysis</title>
+        <meta charset="utf-8">
+        <style>
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+            }
+            .input-container {
+                width: 440px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                margin-bottom: 20px;
+                border-radius: 10px;
+                padding: 15px 20px;
+                box-shadow: #2d2d2d;
+                background-color: #cecece;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                transition: all 0.3s ease;  
+                display: flex;
+                align-items: center; 
+                text-align: left;
+            }
+            .input-container:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                border-color: #3182ce;
+                transform: translateY(-2px);
+            }
+            p {
+                font-weight: bolder;
+            }
+            h1 {
+                text-align: center;
+                margin-top: 0px;
+            }
+            form {
+                text-align: center;
+            }
+            h1, form, button {
+                color :#1e242f;
+            }
+            .deatail {
+                background-color: #cecece;
+                height: 60px;
+                width: 480px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                border-radius: 10px;
+                margin-left: 0px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                text-align: center;
+                font-weight: bold;
+            }
+            .submit-btn {
+                width: 480px;
+                height: 55px;
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                border: none;
+                border-radius: 10px;
+                margin-top: 25px;
+                margin-bottom: 20px;
+                margin-left: 0px;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease; 
+            }
+
+            .submit-btn:hover {
+                background-color: #3f4ae2f9;
+                box-shadow: 0 6px 15px rgba(49, 94, 206, 0.3);
+            }
+            .textinput {
+                background-color: #cecece; 
+                height: 50px;  
+                width: 480px; 
+                margin-left: 25px;
+                border-radius: 10px; 
+                box-shadow: #2d2d2d; 
+                padding: 15px; 
+                font-family: 'Segoe UI', sans-serif; 
+                font-size: 18px; 
+                font-weight: 600; 
+                border: 2px solid transparent; 
+                outline: none; 
+                box-sizing: border-box;
+            }
+            .sub {
+                margin-top: 25px; 
+                display: flex; 
+                flex-direction: column; 
+                align-items: center; 
+                width: 450px;
+            }
+            .result-box {
+                background-color: #cecece; 
+                padding: 30px 20px; 
+                width: 440px; 
+                margin: 30px auto; 
+                border-radius: 10px; 
+                text-align: center; 
+                font-weight: bold; 
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            }
+            /* Back Button Style*/
+            .back-btn {
+                margin-top: 20px;
+                margin-left: 20px;
+                padding: 10px 20px;
+                background-color: #cecece;
+                color: #1e242f;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 5px;
+                transition: background-color 0.3s ease;
+                align-items: left;
+            }
+            /* Back Button Hover Style*/
+            .back-btn:hover {
+                background-color: #3f4ae2f9; 
+                color: white;
+                box-shadow: 0 6px 12px rgba(63, 74, 226, 0.3);
+                transform: translateY(-2px);
+            }
+            /* H1  style*/
+            h1 {
+                font-size: 32px; 
+                font-weight: 800;
+                color: #1e242f; 
+                margin: 0;
+                text-align: center;
+            }
+            /* Headline  style*/
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="headline">
+            <h1>Post Analysis</h1>
+        </div>
+        <div class="deatail">
+            <p>This analysis might identify their usage of Instagram.</p>
+        </div>
+        <form action="/postanalysis" method="POST">
+            <div class="container">
+                <h2>How many posts are on their profile ? </h2>
+                <div class="input-container">
+                    <label class="answer">
+                        <input type="radio" name="post_choices" value="1">
+                        <span>Zero Post</span>
+                    </label>
+                </div>
+                <div class="input-container">
+                    <label class="answer">
+                        <input type="radio" name="post_choices" value="2">
+                        <span>One Post</span>
+                    </label>
+                </div>
+                <div class="input-container">
+                    <label class="answer">
+                        <input type="radio" name="post_choices" value="3">
+                        <span>Two to Five Posts</span>
+                    </label>
+                </div>
+                <div class="input-container">
+                    <label class="answer">
+                        <input type="radio" name="post_choices" value="4">
+                        <span>More than Five Posts</span>
+                    </label>
+                </div>
+                <div class="sub">
+                    <p>If they have posts, average how many days once do they upload a post? <br>(e.g., Enter 7 for weekly, 15 for bi-weekly)</p>
+                    <input class="textinput" type="number" name="posting_days" placeholder="eg., 7" min="1" max="365">
+                </div>
+                <button type="submit" class="submit-btn">Analyze Mindset </button>
+            </div>    
+        </form>
+        {{if .Post_Fact}}
+            <div class="result-box">
+                <h3>Profile Posting Pattern</h3>
+                <p>{{.Post_Fact}}</p>
+            
+            </div>
+        {{end}}
+        <a href="/mainmenu" class="back-btn">⬅ Back to Main Menu</a>
+    </body>
+</html>

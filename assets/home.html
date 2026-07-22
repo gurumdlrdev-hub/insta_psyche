@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Insta Psyche - Home</title>
+        <meta charset="utf-8">
+        <style>
+
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+                box-sizing: border-box;
+            }
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 20px;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+            h1 {
+                font-size: 38px;
+                font-weight: 800;
+                color: #1e242f;
+                margin: 0;
+            }
+            p.subtitle {
+                font-size: 18px;
+                font-weight: 500;
+                color: #2c3e50;
+                margin-top: 10px;
+            }
+            .menu-container {
+                width: 100%;
+                max-width: 900px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .menu-card {
+                background-color: #cecece !important;
+                padding: 25px 40px;
+                border-radius: 12px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                color: #1e242f !important;
+                text-decoration: none;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                max-width: 600px;
+                box-sizing: border-box;
+                text-align: left;
+            }
+            .menu-card h3 {
+                margin: 0 0 8px 0;
+                font-size: 22px;
+                font-weight: 700;
+                color: #1e242f;
+            }
+            .menu-card p {
+                margin: 0;
+                font-size: 15px;
+                color: #1e242f;
+                font-weight: 500;
+                line-height: 1.4;
+            }
+            .footer {
+                margin-top: 60px;
+                margin-bottom: 20px;
+                text-align: center;
+                width: 100%;
+                max-width: 300px;
+            }
+            .footer-text {
+                font-size: 16px;
+                font-weight: 700;
+                color: #1e242f;
+                letter-spacing: 1.2px;
+                padding: 10px 0;
+                margin: 0;
+                display: inline-block;
+                width: 100%;
+                border-top: 2px solid #1e242f;
+                border-bottom: 2px solid #1e242f;
+            }
+            .menu-card:hover {
+                cursor: pointer;
+                color: white !important;
+                background-color: #3f4ae2f9 !important;
+                transform: translateY(-3px);
+                box-shadow: 0 6px 15px rgba(0,0,0,0.15); 
+            }
+            .menu-card:hover p {
+                color: #e2e8f0 !important;
+            }
+            .menu-card:hover h3 {
+                color: #e2e8f0 !important;
+            }
+
+        </style>
+    </head>
+    <body>
+        <form action="/mainmenu" method="POST">
+        <div class="headline">
+            <h1>Insta Psyche</h1>
+            <p class="subtitle">Instagram Profile Psychology Analysis Tool</p>
+        </div>
+
+        <div class="menu-container">
+            <a href="/profilepicture" class="menu-card">
+                    <h3>Profile Picture Analysis</h3>
+                    <p>Analyze the subconscious traits and personality projection behind the chosen profile display picture.</p>
+            </a>
+
+            <a href="/storyanalysis" class="menu-card">
+                    <h3>Story Analysis</h3>
+                    <p>Decode weekly posting categories and instant dopamine loops through temporary story uploads.</p>   
+            </a>
+
+            <a href="/highlightanalysis" class="menu-card">
+                    <h3>Highlights Analysis</h3>
+                    <p>Examine the retained emotional milestones, legacy documentation, and core social identity anchoring.</p>
+            </a>
+
+            <a href="/postanalysis" class="menu-card">
+                    <h3>Post Analysis</h3>
+                    <p>Calculate posting intervals, validation patterns, and real-world digital autonomy index.</p>
+
+            </a>
+
+            <a href="/followinganalysis" class="menu-card">
+                <div class="detail">
+                    <h3>Following Analysis</h3>
+                    <p>Run a deep behavioral audit across 31 core categories to unpack internal psychological biases and archetypes.</p>
+                </div> 
+            </a>
+        </div>
+    </form>
+    </body>
+</html>

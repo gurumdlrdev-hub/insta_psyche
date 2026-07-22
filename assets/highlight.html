@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Highlights Analysis</title>
+        <meta charset="utf-8">
+        <style>
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+            }
+            h1 {
+                text-align: center;
+                margin-top: 0px;
+            }
+            form {
+                text-align: center;
+            }
+            h1, form, button {
+                color :#1e242f;
+            }
+            .button {
+                width: 440px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                margin-bottom: 10px;
+                border-radius: 10px;
+                padding: 15px 20px;
+                box-shadow: #2d2d2d;
+                background-color: #cecece;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                transition: all 0.3s ease;  
+                display: flex;
+                align-items: center; 
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .button:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                border-color: #3182ce;
+                transform: translateY(-2px);
+            }
+            
+            .selection {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 0 20px;
+            }
+            .result-box {
+                background-color: #cecece;
+                padding: 30px 20px;
+                min-height: 250px;
+                width: 980px;
+                border-radius: 10px;
+                box-shadow: #2d2d2d;
+                border-color: #000000;
+                color: #1e242f;
+                text-align: center;
+                font-weight: bold;
+                box-sizing: border-box;
+                margin-left: 80px;
+            }
+            .cointainer {
+                margin-top: 15px;
+                margin-bottom: 25px;
+            }
+            p {
+                font-weight: bolder;
+            }
+            textarea {
+                background-color: #cecece;
+                height: 50px;
+                width: 980px;
+                border-radius: 5px;
+                box-shadow: #2d2d2d;
+                padding: 15px;
+                font-family: 'Segoe UI', sans-serif;
+                font-size: 20px;
+                font-weight: 600;
+                border: 2px solid transparent;
+                outline: none;
+                box-sizing: border-box;
+                margin-left: 80px;
+                resize: none;
+                border: 2px solid transparent;
+                outline: none;
+            }
+            input[type="checkbox"] {
+                transform: scale(2);
+                margin-right: 10px;
+                cursor: pointer;
+                background-color: #cecece;
+                accent-color: #3f4ae2f9;
+                flex-shrink: 0;
+            }
+            .button:has(input[type="checkbox"]:hover) {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            .checkbox-container:hover {
+                background-color: #3f4ae2f9;
+                color:#ffffff;
+            }
+            .button:has(input[type="checkbox"]:checked) {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            .button:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+            }
+            input[type="checkbox"]::before {
+                color: #cecece;
+            }
+            .deatail {
+                background-color: #cecece;
+                height: auto;
+                width: 975px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                border-radius: 10px;
+                margin-left: 80px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                text-align: center;
+                font-weight: bold;
+            }
+            .headline {
+                margin-top: 13px;
+                margin-bottom: 10px;
+            }
+            .submit-btn {
+                width: 100%;
+                max-width: 980px;
+                height: 55px;
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                border: none;
+                border-radius: 10px;
+                margin-top: 25px;
+                margin-bottom: 20px;
+                margin-left: 80px;
+                cursor: pointer;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                transition: all 0.3s ease; 
+            }
+
+            .submit-btn:hover {
+                background-color: #3f4ae2f9;
+                box-shadow: 0 6px 15px rgba(49, 94, 206, 0.3);
+            }
+            label:hover {
+                background-color: #3f4ae2f9;
+                color: #ffffff;
+                cursor: pointer;
+            }
+            /* Back Button Style*/
+            .back-btn {
+                margin-top: 20px;
+                margin-left: 20px;
+                padding: 10px 20px;
+                background-color: #cecece;
+                color: #1e242f;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 5px;
+                transition: background-color 0.3s ease;
+                align-items: left;
+            }
+            /* Back Button Hover Style*/
+            .back-btn:hover {
+                background-color: #3f4ae2f9; 
+                color: white;
+                box-shadow: 0 6px 12px rgba(63, 74, 226, 0.3);
+                transform: translateY(-2px);
+            }
+            /* H1  style*/
+            h1 {
+                font-size: 32px; 
+                font-weight: 800;
+                color: #1e242f; 
+                margin: 0;
+                text-align: center;
+            }
+            /* Headline  style*/
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="headline">
+             <h1>
+                Highlights Analysis
+            </h1>
+        </div>
+            <div class="deatail">
+            <p>Most of People post highlights their unforgettable memories and important and favorite things.</p>
+           </div>
+        <form action="/highlightanalysis" method="POST">
+            <div class="container">
+            <h2>Which of these categories did they post ? <br>(You can choose multiple)</h2>
+            </div>
+            <div class="selection">
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="1">
+                        <span>1. Own Photo eg,. Single, Face covered</span>
+                    </label>
+                </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="2">
+                        <span>2. Moments with Close Friends</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="3">
+                        <span>3. Moments withFamily or Siblings</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="4">
+                        <span>4. Celebrities or Role models or Sportsmen</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="5">
+                        <span>5. Travel or Nature</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="6">
+                        <span>6. Past Core Memories eg,. Old school, nostalgia</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="7">
+                        <span>7. Romantic Relationship Couple Photos & Moments</span>
+                    </label>
+            </div>
+            <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="8">
+                        <span>8. Political or Strong ideologies</span>
+                    </label>
+            </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="9">
+                        <span>9. Celebrations, Weddings, Baby Showers, Birthdays</span>
+                    </label>
+                </div>
+                <div class="button">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="highlight_choices[]" value="10">
+                        <span>10. Past Sad Memories, Overcoming Struggles</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sub">
+		        <p>Out of the numbers you just entered, which one appeared the MOST listed times ?</p>
+                <p>Enter that single option number :</p>
+                <textarea placeholder="example : 6" name="highlight_count"></textarea> 
+                <button type="submit" class="submit-btn">Analyze Mindset </button>
+            </div>
+        </form>
+
+        {{if .Highest_Fact}}
+            <div class="result-box">
+
+                <h3>Core Persona (Most Favorite & Important Focus)</h3>
+        <p>
+            {{.Highest_Fact}}
+        </p>
+
+        <hr style="border: 0; height: 1px; background: #a0aec0; margin: 20px 0;">
+
+        <h3>General Trait Summary</h3>
+        <p>
+            {{.General_Fact}}
+        </p>
+
+        <hr style="border: 0; height: 1px; background: #a0aec0; margin: 20px 0;">
+
+        <h3>Bonus Insight</h3>
+        <p>
+            Highlights featuring Sports, Driving, or Adventure often indicate their core favorite things, active hobbies, and expressions of personal freedom.
+        </p>
+
+
+            </div>
+        {{end}}
+        <a href="/mainmenu" class="back-btn">⬅ Back to Main Menu</a>
+    </body>
+</html>

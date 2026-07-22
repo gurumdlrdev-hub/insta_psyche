@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<!--Index of Stylesheets-->
+<!--Body Style line no.29-->
+<!--Form Style line no.43-->
+<!--H1 Form Button Style line no.47-->
+<!--Button style line no.51-->
+<!--Button hover style line no.65-->
+<!--Groups of Button style line no.72-->
+<!--Result box style  line no.82-->
+<!--H2 style line no.99-->
+<!--Back button style no.104-->
+<!--Back button hover style line no.117-->
+<!--H1 style line no.124-->
+<!--Headline style line no.132-->
+
+<!--Index of HTML-->
+<!--Heading line no.143-->
+<!--Form line no.147-->
+<!--Section button line no.152-->
+<!--Result Page line no.177-->
+<!--Back Button line no.183-->
+
+<html>
+    <head>
+        <title>Profile Analysis</title>
+        <meta charset="utf-8">
+        <style>
+           /* Body tag Style */
+            body {
+                background: #598fc4b8;
+                color: #262626;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                margin: 0;
+                padding: 40px 20px;
+                box-sizing: border-box;
+            }
+            /* Form Style tag */
+            form {
+                text-align: center;
+            }
+            /* H1, Form, Button tag Style */
+            h1, form, button {
+                color :#1e242f;
+            }
+            /* Button tag Style */
+            button {
+                width: 300px;
+                font-weight: bold;
+                font-family: 'Segoe UI', 'Poppins', sans-serif;
+                margin-bottom: 10px;
+                border-radius: 10px;
+                padding: 15px 10px;
+                box-shadow: #2d2d2d;
+                background-color: #cecece;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                transition: all 0.3s ease;  
+                cursor: pointer;
+            }
+            /* Button Hover Style */
+            button:hover {
+                background-color: #3f4ae2f9;
+                color: #cecece;
+                border-color: #3182ce;
+                transform: translateY(-2px);
+            }
+            /* Selection class Style */
+            .selection {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                max-width: 900px;
+                margin-left: auto;
+                margin-right: auto;
+                padding: 0 20px;
+            }
+            /* Result Box  class Style*/
+            .result-box {
+                background-color: #cecece;
+                padding: auto;
+                height: 60px;
+                width: 930px;
+                border-radius: 10px;
+                box-shadow: #2d2d2d;
+                border-color: #000000;
+                color: #1e242f;
+                margin-top: 10px;
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 50px;
+                margin-left: 35px;
+                box-sizing: border-box;
+            }
+            /* cointainer classStyle*/
+            .cointainer {
+                margin-top: 15px;
+                margin-bottom: 25px;
+            }
+            /* Back Button class Style*/
+            .back-btn {
+                margin-top: 20px;
+                margin-left: 20px;
+                padding: 10px 20px;
+                background-color: #cecece;
+                color: #1e242f;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 5px;
+                transition: background-color 0.3s ease;
+                align-items: left;
+            }
+            /* Back Button Hover Style*/
+            .back-btn:hover {
+                background-color: #3f4ae2f9; 
+                color: white;
+                box-shadow: 0 6px 12px rgba(63, 74, 226, 0.3);
+                transform: translateY(-2px);
+            }
+            /* H1  tag style*/
+            h1 {
+                font-size: 32px; 
+                font-weight: 800;
+                color: #1e242f; 
+                margin: 0;
+                text-align: center;
+            }
+            /* Headline class style*/
+            .headline {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 10px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <!--Headline-->
+        <div class="headline">
+            <h1>Profile Analysis</h1>
+        </div>
+        <!--Form-->
+        <form action="/profilepicture" method="POST">
+            <div class="container">
+            <h2>Which kind of Profile Picture below these ?</h2>
+            </div>
+            <!--Selection Button-->
+            <div class="selection">
+                <button type="submit" name="profile_choice" value="1">Clear Photo</button>
+                <button type="submit" name="profile_choice" value="2">Their Cute Photo</button>
+                <button type="submit" name="profile_choice" value="3">Childhood Photo</button>
+                <button type="submit" name="profile_choice" value="4">With Friends</button>
+                <button type="submit" name="profile_choice" value="5">With Family</button>
+                <button type="submit" name="profile_choice" value="6">With Partner</button>
+                <button type="submit" name="profile_choice" value="7">Natural or Visual</button>
+                <button type="submit" name="profile_choice" value="8">Animation or Movie Characters</button>
+                <button type="submit" name="profile_choice" value="9">Sportsman</button>
+                <button type="submit" name="profile_choice" value="10">Bike or Car</button>
+                <button type="submit" name="profile_choice" value="11">Wild Animals</button>
+                <button type="submit" name="profile_choice" value="12">Domestic Animals</button>
+                <button type="submit" name="profile_choice" value="13">Birds</button>
+                <button type="submit" name="profile_choice" value="14">Actors & Actresses</button>
+                <button type="submit" name="profile_choice" value="15">With Pet</button>
+                <button type="submit" name="profile_choice" value="16">With Celebrity</button>
+                <button type="submit" name="profile_choice" value="17">Hide their Photo</button>
+                <button type="submit" name="profile_choice" value="18">Hide face in Their Face</button>
+                <button type="submit" name="profile_choice" value="19">No Profile Picture</button>
+                <button type="submit" name="profile_choice" value="20">Quotes / Verses</button>
+                <button type="submit" name="profile_choice" value="21">Inspirational Leader or Personality</button>
+            </div>
+        </form>
+        <!--Result Page-->
+        {{if .Psychology_Fact}}
+            <div class="result-box">
+                <p>Psychology Fact: {{.Psychology_Fact}}</p>
+            </div>
+        {{end}}
+        <!--back button-->
+        <a href="/mainmenu" class="back-btn">⬅ Back to Main Menu</a>
+    </body>
+</html>
