@@ -12,5 +12,5 @@ WORKDIR /app
 COPY --from=builder /app/instapsyche .
 COPY --from=builder /app/assets ./assets
 
-EXPOSE 8080
+EXPOSE 2424
 CMD ["./instapsyche"]
