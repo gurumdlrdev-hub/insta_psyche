@@ -16,6 +16,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+// Following Category Struct
 type FollowingCategory struct {
 	HasFollowed   string
 	CountInput    string
@@ -23,6 +24,7 @@ type FollowingCategory struct {
 	SubChoice     int
 }
 
+// Claims Struct
 type Claims struct {
 	UserID   int    `json:"user_id"`
 	Username string `json:"username"`
@@ -35,6 +37,7 @@ var connstr string
 
 var jwtSecret = []byte("my_super_secret_instapsyche_key")
 
+// Middleware Authentication
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		tokenString, err := c.Cookie("token")
@@ -61,6 +64,7 @@ func AuthMiddleware() gin.HandlerFunc {
 	}
 }
 
+// Database link
 func initDB() {
 	connstr = os.Getenv("DATABASE_URL")
 	if connstr == "" {
@@ -92,6 +96,7 @@ func initDB() {
 	}
 }
 
+// Api register
 func apiregister(c *gin.Context) {
 	userName := c.PostForm("username")
 	passWord := c.PostForm("password")
@@ -111,6 +116,7 @@ func apiregister(c *gin.Context) {
 	c.String(http.StatusCreated, "Registration successful")
 }
 
+// login
 func login(c *gin.Context) {
 	userName := c.PostForm("username")
 	passWord := c.PostForm("password")
@@ -143,11 +149,13 @@ func login(c *gin.Context) {
 	c.Redirect(http.StatusSeeOther, "/mainmenu")
 }
 
+// log out
 func logout(c *gin.Context) {
 	c.SetCookie("token", "", -1, "/", "", false, true)
 	c.Redirect(http.StatusSeeOther, "/")
 }
 
+// main function
 func main() {
 	initDB()
 	router := gin.Default()
@@ -191,15 +199,18 @@ func main() {
 	router.Run(":2424")
 }
 
+// Home page
 func homePage(c *gin.Context) {
 	c.HTML(http.StatusOK, "login.html", nil)
 }
 
+// Profile Picture Report
 func profilePictureReport(c *gin.Context) {
 
 	c.HTML(http.StatusOK, "profile.html", nil)
 }
 
+// Profile Picture Analysis
 func profilepictureanalysis(c *gin.Context) {
 	profilepictureStr := c.PostForm("profile_choice")
 	choice, _ := strconv.Atoi(profilepictureStr)
@@ -259,11 +270,13 @@ func profilepictureanalysis(c *gin.Context) {
 
 }
 
+// Story Report
 func storyReport(c *gin.Context) {
 	c.HTML(http.StatusOK, "story.html", nil)
 
 }
 
+// Story Analysis
 func storyAnalysis(c *gin.Context) {
 
 	storyChoices := c.PostFormArray("story_choics[]")
@@ -336,12 +349,14 @@ func storyAnalysis(c *gin.Context) {
 	})
 }
 
+// Highlights Report
 func highLightsReport(c *gin.Context) {
 
 	c.HTML(http.StatusOK, "highlight.html", nil)
 
 }
 
+// Highlights Analysis
 func highLightsAnalysis(c *gin.Context) {
 
 	highlightChoices := c.PostFormArray("highlight_choices[]")
@@ -415,12 +430,14 @@ func highLightsAnalysis(c *gin.Context) {
 
 }
 
+// PostAnalysis Report
 func postAnalysisReport(c *gin.Context) {
 
 	c.HTML(http.StatusOK, "post.html", nil)
 
 }
 
+// Post Analysis
 func postAnalysis(c *gin.Context) {
 
 	postChoices := c.PostForm("post_choices")
@@ -456,10 +473,12 @@ func postAnalysis(c *gin.Context) {
 
 }
 
+// Following Analsis Report
 func followingAnalysisReport(c *gin.Context) {
 	c.HTML(http.StatusOK, "follow.html", nil)
 }
 
+// Following Category
 func (f FollowingCategory) CalculateInterest() string {
 
 	if f.HasFollowed != "yes" || f.TotalFollowed == 0 {
@@ -481,6 +500,7 @@ func (f FollowingCategory) CalculateInterest() string {
 	return "Less Interest"
 }
 
+// Following Analysis
 func followingAnalysis(c *gin.Context) {
 
 	totalCountStr := c.PostForm("total_following")
