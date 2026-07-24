@@ -22,6 +22,49 @@ It interprets Instagram profile data (profile pictures, posts, highlights, stori
 - Remote collaboration across international teams
 - Practical exposure to containerization and database integration
 
+## Architecture Diagram
+┌──────────────────────────────────────────┐
+│           Client Side Browser            │
+└────────────────────┬─────────────────────┘
+                     │
+              (HTTPS Request)
+                     │
+                     ▼
+┌──────────────────────────────────────────┐
+│            Cloud Infrastructure          │
+│                                          │
+│  ┌────────────────────────────────────┐  │
+│  │          Docker Container          │  │
+│  │                                    │  │
+│  │  ┌──────────────────────────────┐  │  │
+│  │  │  Auth Engine (Login / Signup)│  │  │
+│  │  └──────────────┬───────────────┘  │  │
+│  │                 │                  │  │
+│  │                 ▼                  │  │
+│  │  ┌──────────────────────────────┐  │  │
+│  │  │   Home Page / Dashboard UI   │  │  │
+│  │  └──────────────┬───────────────┘  │  │
+│  │                 │                  │  │
+│  │                 ▼                  │  │
+│  │  ┌──────────────────────────────┐  │  │
+│  │  │ Psychology Analysis Engine   │  │  │
+│  │  │  ├── Profile Picture Analysis│  │  │
+│  │  │  ├── Story Analysis          │  │  │
+│  │  │  ├── Highlights Analysis     │  │  │
+│  │  │  ├── Following Analysis      │  │  │
+│  │  │  └── Post Analysis           │  │  │
+│  │  └──────────────┬───────────────┘  │  │
+│  └─────────────────┼──────────────────┘  │
+└────────────────────┼─────────────────────┘
+                     │
+        (Secure Database Connection)
+                     │
+                     ▼
+┌──────────────────────────────────────────┐
+│        PostgreSQL Cloud Database         │
+│      (User Credentials & Analytics)      │
+└──────────────────────────────────────────┘
+                     
 ## Project Structure
 <details>
 <summary>Click to expand</summary>
