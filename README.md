@@ -91,7 +91,7 @@ INSTA PSYCHE/
 ### Build Docker Image
 `docker build -t insta-psyche .`
 ### Run Container
-`docker run -p 8080:8080 insta-psyche`
+`docker run -p 2424:2424 insta-psyche`
 ### Access via Browser
 `http://localhost:2424`
 
